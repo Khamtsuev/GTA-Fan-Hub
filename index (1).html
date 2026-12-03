@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA Fan Hub — всё о серии Grand Theft Auto</title>
+<meta name="description" content="Фанатский лендинг о серии Grand Theft Auto: история, игры, культура.">
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-soft: #12151a;
+    --card: #171b22;
+    --neon-pink: #ff2d78;
+    --neon-yellow: #ffd23f;
+    --neon-cyan: #33e1ff;
+    --text: #e8eaee;
+    --muted: #9aa3b2;
+    --font: 'Arial Black', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== Навигация ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 6vw;
+    background: rgba(11,13,16,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .logo {
+    font-weight: 900; font-size: 1.3rem; letter-spacing: 1px;
+    color: var(--text); text-decoration: none;
+  }
+  .logo span { color: var(--neon-pink); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.95rem;
+    text-transform: uppercase; letter-spacing: 1px; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--neon-cyan); }
+  .burger { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+  /* ===== Герой ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative; padding: 0 6vw;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,45,120,0.18), transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(51,225,255,0.14), transparent 55%),
+      linear-gradient(180deg, #0b0d10 0%, #141021 60%, #0b0d10 100%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+  }
+  .kicker {
+    text-transform: uppercase; letter-spacing: 6px; font-size: 0.8rem;
+    color: var(--neon-cyan); margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 900; line-height: 1.02; letter-spacing: -2px;
+    text-transform: uppercase;
+  }
+  .hero h1 .gta {
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow), var(--neon-cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.sub {
+    max-width: 640px; color: var(--muted); margin: 24px 0 36px; font-size: 1.1rem;
+  }
+  .btn-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    padding: 15px 34px; border-radius: 999px; text-decoration: none;
+    font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.9rem;
+    transition: transform .15s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-primary {
+    background: var(--neon-pink); color: #fff;
+    box-shadow: 0 0 24px rgba(255,45,120,0.5);
+  }
+  .btn-primary:hover { box-shadow: 0 0 40px rgba(255,45,120,0.8); }
+  .btn-ghost {
+    border: 2px solid var(--neon-cyan); color: var(--neon-cyan);
+  }
+  .btn-ghost:hover { background: rgba(51,225,255,0.1); }
+  .scroll-hint {
+    position: absolute; bottom: 28px; color: var(--muted);
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: translateY(0);} 50% { transform: translateY(8px);} }
+
+  /* ===== Секции ===== */
+  section { padding: 90px 6vw; }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title em { color: var(--neon-pink); font-style: normal; }
+  .section-sub { color: var(--muted); max-width: 620px; margin-bottom: 48px; }
+
+  /* Игры */
+  #games { background: var(--bg-soft); }
+  .timeline { display: grid; gap: 20px; max-width: 1100px; }
+  .game-card {
+    display: grid; grid-template-columns: 130px 1fr; gap: 24px;
+    background: var(--card); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px; padding: 26px 30px;
+    transition: transform .2s, border-color .2s;
+  }
+  .game-card:hover { transform: translateY(-4px); border-color: var(--neon-pink); }
+  .game-year {
+    font-size: 2rem; font-weight: 900; color: var(--neon-yellow);
+    align-self: center; text-align: center;
+  }
+  .game-card h3 { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; }
+  .game-card p { color: var(--muted); margin-top: 6px; font-size: 0.98rem; }
+  .tag {
+    display: inline-block; margin-top: 10px; padding: 4px 12px;
+    border-radius: 999px; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+    background: rgba(51,225,255,0.12); color: var(--neon-cyan);
+  }
+
+  /* Фичи */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+  .feature {
+    background: var(--card); border-radius: 18px; padding: 30px;
+    border-top: 3px solid transparent; transition: border-color .2s, transform .2s;
+  }
+  .feature:hover { transform: translateY(-4px); }
+  .feature:nth-child(1) { border-color: var(--neon-pink); }
+  .feature:nth-child(2) { border-color: var(--neon-yellow); }
+  .feature:nth-child(3) { border-color: var(--neon-cyan); }
+  .feature .icon { font-size: 2rem; margin-bottom: 14px; }
+  .feature h3 { text-transform: uppercase; font-size: 1.05rem; margin-bottom: 8px; }
+  .feature p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Факты */
+  #facts { background: var(--bg-soft); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 1000px; }
+  .stat { text-align: center; }
+  .stat .num {
+    font-size: 2.8rem; font-weight: 900;
+    color: var(--neon-cyan);
+  }
+  .stat .num.pink { color: var(--neon-pink); }
+  .stat .num.yellow { color: var(--neon-yellow); }
+  .stat .label { color: var(--muted); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; margin-top: 6px; }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,45,120,0.2), transparent 60%),
+      var(--bg);
+  }
+  .cta p { color: var(--muted); max-width: 520px; margin: 14px auto 34px; }
+
+  footer {
+    padding: 30px 6vw; border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 720px) {
+    .nav-links {
+      position: fixed; top: 60px; right: 0; flex-direction: column;
+      background: rgba(11,13,16,0.97); width: 220px; padding: 24px;
+      transform: translateX(100%); transition: transform .3s;
+      border-left: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-links.open { transform: translateX(0); }
+    .burger { display: block; }
+    .game-card { grid-template-columns: 1fr; }
+    .game-year { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">GTA<span>FAN</span>HUB</a>
+  <button class="burger" id="burger" aria-label="Меню">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#games">Игры</a>
+    <a href="#features">Почему GTA</a>
+    <a href="#facts">Цифры</a>
+    <a href="#join">Комьюнити</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="kicker">Фанатский лендинг о великой серии</div>
+  <h1>Добро пожаловать в мир <span class="gta">Grand Theft Auto</span></h1>
+  <p class="sub">От верхнего вида 1997 года до огромных открытых миров Лос-Сантоса — историю одной из самых влиятельных игровых серий всех времён собрали на одной странице.</p>
+  <div class="btn-row">
+    <a href="#games" class="btn btn-primary">Смотреть историю</a>
+    <a href="#facts" class="btn btn-ghost">Цифры серии</a>
+  </div>
+  <div class="scroll-hint">↓ прокрутите вниз</div>
+</header>
+
+<section id="games" class="reveal">
+  <h2 class="section-title">Главные <em>игры серии</em></h2>
+  <p class="section-sub">Каждая часть меняла представление об открытых мирах. Вот вехи, которые знает каждый фанат.</p>
+  <div class="timeline">
+    <div class="game-card">
+      <div class="game-year">1997</div>
+      <div>
+        <h3>Grand Theft Auto</h3>
+        <p>Первая часть: вид сверху, три города и свобода, о которой тогда никто и не мечтал. Серия началась именно здесь.</p>
+        <span class="tag">Начало легенды</span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="game-year">2001</div>
+      <div>
+        <h3>GTA III</h3>
+        <p>Революция: трёхмерный открытый мир Либерти-Сити. Именно GTA III задала стандарт жанра action-adventure на годы вперёд.</p>
+        <span class="tag">3D-революция</span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="game-year">2002</div>
+      <div>
+        <h3>GTA: Vice City</h3>
+        <p>Неон, восьмидесятые и незабываемая атмосфера Майами. Радио волны «Flash FM» до сих пор звучат в головах фанатов.</p>
+        <span class="tag">Культ 80-х</span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="game-year">2004</div>
+      <div>
+        <h3>GTA: San Andreas</h3>
+        <p>Целый штат: три города, деревня, самолёты, customization персонажа и сюжет, ставший классикой. Многие называют её лучшей в серии.</p>
+        <span class="tag">Народный любимец</span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="game-year">2008</div>
+      <div>
+        <h3>GTA IV</h3>
+        <p>Либерти-Сити нового поколения, физика Euphoria и мрачный драматичный сюжет Нико Беллика.</p>
+        <span class="tag">Новый движок</span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="game-year">2013</div>
+      <div>
+        <h3>GTA V</h3>
+        <p>Лос-Сантос и трое протагонистов. Одна из самых продаваемых игр в истории и дом для грандиозного GTA Online.</p>
+        <span class="tag">Мировой рекорд</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="reveal">
+  <h2 class="section-title">Почему <em>GTA — это феномен</em></h2>
+  <p class="section-sub">Серия не просто про машины и миссии. Она изменила индустрию и культуру.</p>
+  <div class="features">
+    <div class="feature">
+      <div class="icon">🌆</div>
+      <h3>Живые города</h3>
+      <p>Либерти-Сити, Вайс-Сити, Сан-Андреас — города с характером, пародирующие реальную американскую культуру до мелочей.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎙️</div>
+      <h3>Радио и сатира</h3>
+      <p>Внутриигровые радиостанции, ток-шоу и реклама — отдельный пласт юмора, за который серию любят по всему миру.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🛣️</div>
+      <h3>Свобода прежде всего</h3>
+      <p>Хочешь — проходи сюжет, хочешь — катайся по городу, играй в теннис, прыгай с парашютом. Правил игры нет — есть ваш стиль.</p>
+    </div>
+  </div>
+</section>
+
+<section id="facts" class="reveal">
+  <h2 class="section-title">Серия <em>в цифрах</em></h2>
+  <p class="section-sub">Порядок величин, который говорит сам за себя (данные приблизительные, по публичным отчётам и оценкам).</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="num pink">27+</div>
+      <div class="label">лет истории</div>
+    </div>
+    <div class="stat">
+      <div class="num">205M+</div>
+      <div class="label">копий GTA V продано</div>
+    </div>
+    <div class="stat">
+      <div class="num yellow">7</div>
+      <div class="label">основных номерных частей</div>
+    </div>
+    <div class="stat">
+      <div class="num">100s</div>
+      <div class="label">часов контента в каждом мире</div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="cta reveal">
+  <h2 class="section-title">Готовы вернуться на <em>улицы?</em></h2>
+  <p>Загляните в GTA Online с друзьями или перепройдите классику. А если хотите обсудить теорию, спидраны и пасхалки — комьюнити всегда открыто.</p>
+  <div class="btn-row">
+    <a href="#top" class="btn btn-primary">Наверх</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 GTA Fan Hub — неофициальный фанатский сайт.</div>
+  <div>Grand Theft Auto — товарный знак Rockstar Games. Сайт создан в ознакомительных целях.</div>
+</footer>
+
+<script>
+  // Бургер-меню
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  // Плавное появление секций
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
